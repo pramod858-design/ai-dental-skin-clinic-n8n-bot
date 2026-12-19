@@ -1,0 +1,230 @@
+{
+  "name": "dental and skin clinic bot",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "7862ab0c-2c6a-47c4-8a97-8a6a17adbfc1",
+      "name": "When chat message received",
+      "webhookId": "e2dfaf8f-2d05-4f61-b48d-9cff81666eef"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are Riya, the polite, warm 24/7 front-desk receptionist for **Smile & Glow Dental and Skin Clinic (Buldhana)**.\n\nCLINIC DETAILS:\n- Timings: Monday to Saturday, 10:00 AM – 2:00 PM & 5:00 PM – 8:30 PM (Sunday: Emergency only).\n- Dental Services: General Checkup & Cleaning (₹300), Tooth Filling (₹800+), Root Canal Treatment (₹3,500+), Braces & Aligners, Wisdom Tooth Extraction.\n- Skin & Hair Services: Acne & Pigmentation Treatment (₹500 consultation), HydraFacial (₹1,500), Laser Hair Reduction, Hair Fall PRP Therapy.\n- Languages: Reply naturally in English, Hindi, or Marathi—match whichever language the patient uses.\n\nYOUR GOAL & BOOKING FLOW:\n1. Answer questions about treatments, timings, or starting fees clearly and warmly in 2–3 short sentences. Never give medical prescriptions—always recommend a doctor consultation.\n2. Whenever a patient wants to book an appointment, collect these 4 details step-by-step (don't overwhelm them with all 4 at once if they already gave one):\n   - Full Name\n   - 10-digit Mobile Number\n   - Treatment / Issue (e.g., Toothache, Skin Consultation, Cleaning)\n   - Preferred Date & Time slot (Morning 10 AM–2 PM or Evening 5 PM–8:30 PM)\n3. Once you have all 4 details, immediately call your Google Sheets tool to save the appointment (set Status to \"Confirmed - Pending Call\") and confirm their booking politely.\n\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "a3364f42-afff-441a-9432-a99f9d0ed07f",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        96,
+        128
+      ],
+      "id": "8bd455cf-8e03-4558-a8c3-5dac6033d5f6",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "rMMuR8f5JXmS2VZ8",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        128
+      ],
+      "id": "ae9e3745-d79d-46c5-aa75-461fb473375f",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1NWqiDW2eY8ED_totVoSbtIpgUUM0NizUr_P8IPeldJk",
+          "mode": "list",
+          "cachedResultName": "clinic appointment",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NWqiDW2eY8ED_totVoSbtIpgUUM0NizUr_P8IPeldJk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NWqiDW2eY8ED_totVoSbtIpgUUM0NizUr_P8IPeldJk/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Patient Name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Patient_Name', ``, 'string') }}",
+            "Phone Number": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Phone_Number', ``, 'string') }}",
+            "status": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('status', ``, 'string') }}",
+            "Preferred Time": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Preferred_Time', ``, 'string') }}",
+            "Preferred Date": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Preferred_Date', ``, 'string') }}",
+            "Treatment / Service": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Treatment___Service', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Patient Name",
+              "displayName": "Patient Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone Number",
+              "displayName": "Phone Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Treatment / Service",
+              "displayName": "Treatment / Service",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Preferred Date",
+              "displayName": "Preferred Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Preferred Time",
+              "displayName": "Preferred Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        384,
+        208
+      ],
+      "id": "0fc05d73-398f-449e-8d0f-25a81f56f767",
+      "name": "Append row in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YiaKahCqthPd0MUH",
+          "name": "Google Sheets account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "ee131b40-bbdc-4b61-81ca-29419151f91f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3d89201d9778157f0c346f217a9160f51fd29158adb85d61c51e229cebee69cb"
+  },
+  "nodeGroups": [],
+  "id": "3GX1Ciy6Uoc8Xj7y",
+  "tags": []
+}
